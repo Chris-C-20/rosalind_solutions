@@ -18,3 +18,19 @@ def reverse_complement(dna):
     for nuc in reversed(dna):
         reverse_comp = reverse_comp + complement[nuc]
     return reverse_comp
+
+#GC
+def gc_content(fasta):
+    best_id, best_gc = None, -1.0
+    for rec in fasta.strip().split(">")[1:]:
+        lines = rec.strip().split("\n")
+        seq = "".join(lines[1:])
+        gc = 100 * (seq.count("G") + seq.count("C")) / len(seq)
+        if gc > best_gc:
+            best_id, best_gc = lines[0].strip(), gc
+    return best_id, best_gc
+
+#HAMM
+def hamming_distance(s, t):
+    return sum(1 for a, b in zip(s, t) if a != b)
+
