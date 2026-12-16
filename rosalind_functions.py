@@ -34,3 +34,29 @@ def gc_content(fasta):
 def hamming_distance(s, t):
     return sum(1 for a, b in zip(s, t) if a != b)
 
+#PROT
+def translate_rna(rna):  
+    bases = "UCAG"
+    aas = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
+    table = {}
+    i = 0
+    for a in bases:
+        for b in bases:
+            for c in bases:
+                table[a + b + c] = aas[i]
+                i += 1
+    protein = ""
+    for k in range(0, len(rna) - 2, 3):
+        aa = table[rna[k:k + 3]]
+        if aa == "*":
+            break
+        protein += aa
+    return protein
+
+#SUBS
+def find_motif(s, t):
+    positions = []
+    for i in range(len(s) - len(t) + 1):
+        if s[i:i + len(t)] == t:
+            positions.append(i + 1)
+    return " ".join(str(p) for p in positions)
